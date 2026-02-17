@@ -1,0 +1,214 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 230 25% 3%;
+    --foreground: 220 20% 92%;
+
+    --card: 230 25% 7%;
+    --card-foreground: 220 20% 92%;
+
+    --popover: 230 25% 7%;
+    --popover-foreground: 220 20% 92%;
+
+    --primary: 263 90% 65%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 80% 12%;
+    --secondary-foreground: 220 20% 92%;
+
+    --muted: 230 20% 14%;
+    --muted-foreground: 220 15% 55%;
+
+    --accent: 190 100% 45%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 230 20% 15%;
+    --input: 230 20% 12%;
+    --ring: 263 90% 65%;
+
+    --radius: 0.75rem;
+
+    /* Custom tokens */
+    --neon-violet: 263 90% 65%;
+    --neon-cyan: 190 100% 50%;
+    --neon-pink: 330 100% 65%;
+    --deep-space: 230 25% 3%;
+    --glass: 230 25% 10%;
+    --glass-border: 230 20% 18%;
+
+    /* Gradients */
+    --gradient-neon: linear-gradient(135deg, hsl(263 90% 65%), hsl(190 100% 50%));
+    --gradient-hero: linear-gradient(180deg, hsl(230 25% 3%) 0%, hsl(230 30% 8%) 50%, hsl(263 40% 10%) 100%);
+    --gradient-card: linear-gradient(135deg, hsl(230 25% 10% / 0.6), hsl(230 25% 7% / 0.4));
+    --gradient-glow: radial-gradient(ellipse at center, hsl(263 90% 65% / 0.15), transparent 70%);
+
+    /* Shadows */
+    --shadow-neon: 0 0 20px hsl(263 90% 65% / 0.3), 0 0 60px hsl(263 90% 65% / 0.1);
+    --shadow-cyan: 0 0 20px hsl(190 100% 50% / 0.3), 0 0 60px hsl(190 100% 50% / 0.1);
+    --shadow-card: 0 8px 32px hsl(0 0% 0% / 0.4);
+
+    /* Fonts */
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-body: 'Inter', sans-serif;
+
+    --sidebar-background: 230 25% 5%;
+    --sidebar-foreground: 220 20% 92%;
+    --sidebar-primary: 263 90% 65%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 230 20% 14%;
+    --sidebar-accent-foreground: 220 20% 92%;
+    --sidebar-border: 230 20% 15%;
+    --sidebar-ring: 263 90% 65%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
+
+@layer components {
+  .glass {
+    background: linear-gradient(135deg, hsl(var(--glass) / 0.6), hsl(var(--glass) / 0.3));
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid hsl(var(--glass-border) / 0.5);
+  }
+
+  .glass-strong {
+    background: linear-gradient(135deg, hsl(var(--glass) / 0.8), hsl(var(--glass) / 0.5));
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    border: 1px solid hsl(var(--glass-border) / 0.6);
+  }
+
+  .neon-text {
+    background: var(--gradient-neon);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .neon-border {
+    border: 1px solid hsl(var(--neon-violet) / 0.5);
+    box-shadow: var(--shadow-neon);
+  }
+
+  .neon-glow {
+    box-shadow: var(--shadow-neon);
+  }
+
+  .cyan-glow {
+    box-shadow: var(--shadow-cyan);
+  }
+
+  .btn-neon {
+    @apply relative px-8 py-3 rounded-xl font-semibold text-primary-foreground overflow-hidden transition-all duration-300;
+    background: linear-gradient(135deg, hsl(var(--neon-violet)), hsl(var(--neon-cyan)));
+    box-shadow: 0 0 20px hsl(var(--neon-violet) / 0.4), 0 0 60px hsl(var(--neon-violet) / 0.1);
+  }
+
+  .btn-neon:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 30px hsl(var(--neon-violet) / 0.6), 0 0 80px hsl(var(--neon-violet) / 0.2);
+  }
+
+  .btn-outline-neon {
+    @apply relative px-8 py-3 rounded-xl font-semibold transition-all duration-300;
+    color: hsl(var(--neon-violet));
+    border: 1px solid hsl(var(--neon-violet) / 0.5);
+    box-shadow: 0 0 15px hsl(var(--neon-violet) / 0.2), inset 0 0 15px hsl(var(--neon-violet) / 0.05);
+  }
+
+  .btn-outline-neon:hover {
+    background: hsl(var(--neon-violet) / 0.1);
+    box-shadow: 0 0 25px hsl(var(--neon-violet) / 0.4), inset 0 0 25px hsl(var(--neon-violet) / 0.1);
+    transform: scale(1.05);
+  }
+
+  .input-glass {
+    @apply w-full px-4 py-3 rounded-xl transition-all duration-300;
+    background: hsl(var(--glass) / 0.4);
+    border: 1px solid hsl(var(--glass-border) / 0.4);
+    color: hsl(var(--foreground));
+    backdrop-filter: blur(10px);
+  }
+
+  .input-glass:focus {
+    outline: none;
+    border-color: hsl(var(--neon-violet) / 0.6);
+    box-shadow: 0 0 15px hsl(var(--neon-violet) / 0.2), inset 0 0 10px hsl(var(--neon-violet) / 0.05);
+  }
+
+  .input-glass::placeholder {
+    color: hsl(var(--muted-foreground));
+  }
+
+  .section-padding {
+    @apply px-6 py-24 md:px-12 lg:px-24 xl:px-32;
+  }
+
+  .glow-orb {
+    @apply absolute rounded-full pointer-events-none;
+    filter: blur(80px);
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    background: var(--gradient-neon);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+/* Hide Spline branding */
+spline-viewer {
+  pointer-events: none;
+}
+
+spline-viewer::part(logo) {
+  display: none !important;
+}
+
+/* Hide Spline watermark using shadow DOM targeting */
+spline-viewer #logo {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+
+/* Ensure skill cards are visible */
+.skill-card {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.skill-card * {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
